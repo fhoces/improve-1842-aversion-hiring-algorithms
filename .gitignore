@@ -1,0 +1,10 @@
+__pycache__/
+*.pdf
+*.zip
+*.xlsx
+*.xlsm
+*.dta
+*.qsf
+*.do
+*.rtf
+improved/inputs/package/

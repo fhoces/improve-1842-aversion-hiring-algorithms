@@ -1,0 +1,84 @@
+FROZEN NOTE, study 1842: "Aversion to Hiring Algorithms: Transparency, Gender Profiling, and Self-Confidence"
+(Dargnies, Hakimov, Kubler; Management Science, 2024). Written before any share or test was computed. Clock: Sat Dec 26 11:57:29 PST 2026
+
+1. Main number and place in the paper
+   Share of workers who choose to be hired by the algorithm (artificial intelligence) rather than by managers:
+   NoGenderW 59.13 percent against BaselineW 46.67 percent (Figure 1; text of the section "Workers: Choice of
+   hiring algorithm", accepted manuscript page 20; two-sided Mann-Whitney test p<0.01). Printed rounded in Figure 1
+   and the census record as 59.1 and 46.7.
+   The result is about AI: whether people accept a hiring algorithm that uses their gender.
+
+2. Match rule
+   PASS if both shares round to 59.1 and 46.7 at one decimal (counts of one or two digits after the point:
+   rounding rule of the round note). Also reported: whether they round to 59.13 and 46.67 at two decimals.
+   The test must give p<0.01, two-sided, for the NoGenderW against BaselineW difference.
+
+3. Inputs (all from the authors' replication package at the journal, doi 10.1287/mnsc.2022.02774, supplemental
+   material, zip mnsc.2022.02774.zip downloaded by the project lead under the journal's terms, verification use only)
+   a. Rawfileswithoutofstataanalysis/workertsrawplusformulascorr.xlsx, sheet "Sheet1": the Qualtrics exports of
+      the three worker surveys stacked, with columns added by the authors in Excel (answer-key formulas, payoffs,
+      tasks sums, and a typed treatment code "tr"). This is the input of the main route.
+   b. QualtricsSurveys/BaselineW.qsf, NoGenderW.qsf, TransperW.qsf: the survey programs (choice coding, activation dates).
+   c. workersdata.dta: the authors' analysis file. Intermediate target only, never an input of the main number.
+   d. replication.do, Rawfileswithoutofstataanalysis/generatedatafromraw.do: the authors' Stata code, translated.
+   e. resultstruthfulrep.rtf: the authors' output of Table 4, column 5. Intermediate target only.
+
+4. Steps (translation of generatedatafromraw.do lines on workers, then replication.do "Text describing Figure 1")
+   - Read Sheet1 with cached values of the Excel formulas (Stata "import excel" reads cached values too).
+   - Lower-case names as Stata "case(lower)" does: "gender performance_1" -> genderperformance_1, "Gender" -> male,
+     "Confidence_1" -> confid, "BeliefManager_1" -> beliefman, "Belief algorithm_1" -> beliefalgo.
+   - Drop rows with genderperformance_1 missing, then rows with choice missing (do-file order).
+   - hirealgo = choice - 1 (survey coding: choice 1 = manager, 2 = artificial intelligence; checked from the .qsf).
+   - Share = mean of hirealgo by tr. tr codes: 0 BaselineW, 1 NoGenderW, 3 TranspW (the data and the authors' rtf use 3;
+     the README says 2 for TranspW; tr is only compared as 0 against 1 for the main number).
+   - Tests: two-sided Mann-Whitney (Wilcoxon rank-sum) with the normal approximation, tie-corrected, no continuity
+     correction (as Stata ranksum); and two-sided Fisher exact test (as Stata "tab ..., exact", the do-file's command).
+
+5. Choices the paper leaves open, with the option chosen
+   - Exclusions: the paper (footnote 5) says participants who clicked through in under one minute or did not enter a
+     main decision were to be excluded; the do-file drops only missing answers. Chosen: the do-file rule (it is the
+     authors' code and gives N=744, the printed N). Diagnostic only: the shares also dropping durations under 60 seconds.
+   - Which test: the text names Mann-Whitney, the do-file runs Fisher exact. Both are computed; both must be below 0.01.
+   - Treatment label: tr as typed in the raw file. Check: tr is constant within each session date, and each session
+     date falls after the activation date of the survey that tr names and before the next worker survey was activated.
+   - Single precision in Stata: not an issue for shares of counts; workersdata.dta variables are compared as numbers.
+
+6. Other checks
+   - N after drops = 744 (paper, experimental design; Table 4 columns 1 to 4).
+   - TranspW share 50.63 percent; Fisher p=0.42 against BaselineW; Fisher p=0.07 against NoGenderW.
+   - Table 4 column 1 (probit hirealgo on treatment dummies, average marginal effects): NoGenderW 0.125 (0.044),
+     TranspW 0.040 (0.045), N 744.
+   - Table 4 column 5 (adds age, male, task1, task2, confid, diffalgomanbelief = beliefalgo - beliefman as in the
+     do-file, and its product with male): NoGenderW 0.141 (0.043), TranspW 0.054 (0.044), N 743; target also in the
+     authors' rtf. task1 and task2 recomputed from the answers with the answer key read from the authors' Excel formulas,
+     and compared with the cached values.
+   - Row by row, our hirealgo and tr against workersdata.dta (matched by Prolific ID): all equal.
+   - Choice coding: in all three .qsf files the option recorded as 2 is the artificial intelligence.
+
+7. Tests that must fail
+   - Swapping the two choice codes (hirealgo = 2 - choice) must fail the match.
+   - Comparing tr 0 against tr 3 in place of tr 1 must fail the match.
+   - A planted change of one NoGenderW answer must move the share off 59.13.
+
+8. What I had already seen before writing this note
+   - The printed numbers in the paper and the census record ("an average made by the reading on the posted file gives the
+     two printed shares"); I have not computed any share or test myself.
+   - Structure of the raw file: 755 rows, 11 with missing genderperformance_1 or choice (so 744 kept); tr in three
+     contiguous blocks (0: 255 rows, 21-22 April 2022; 1: 257 rows, 3 May 2022; 3: 243 rows, 18 May 2022); 2 rows
+     with duration under 60 seconds. Survey activation dates in the .qsf files: BaselineW 28 Feb, NoGenderW 3 May,
+     TransperW 13 May 2022. The option coded 2 in BaselineW.qsf is artificial intelligence.
+   - The authors' rtf (Table 4, column 5 numbers above).
+
+Added Sat Dec 26 11:59:41 PST 2026 after the first run (main number seen; nothing below changes it):
+- The first run passed the main number and failed four checks of the harness. Causes: (a) sheet row 755 holds a treatment
+  code and two task sums but no answers; it is dropped by the do-file rule, so the treatment-code and task checks now run on
+  the 744 kept rows only; (b) the 11 dropped rows hold typed 0/1 values in place of the answer-key formulas, so the formula
+  check runs on kept rows; (c) workersdata.dta stores task1 and task2 in single precision (7 held as 6.9999995), so the
+  row-by-row check of task sums uses "less than 0.000005 apart", as the round note says. Shares, tests and Table 4 unchanged.
+
+Added by the second check, Sat Dec 26 12:05:54 PST 2026 (nothing above is changed):
+- Point 6 named Fisher p=0.42 and p=0.07 as targets for TranspW. The paper prints Mann-Whitney p=0.38 (against BaselineW) and p=0.06
+  (against NoGenderW) for these comparisons; 0.42 elsewhere in the paper belongs to another test. The checks now use the printed
+  Mann-Whitney values; Fisher stays as a diagnostic. The main number is unchanged.
+- Point 5, treatment label: BaselineW stayed active after 22 April, so the dates fix the arm of the 255 BaselineW rows only (the other
+  surveys did not exist yet); for the 3 May and 18 May rows the code rests on one survey per session date.

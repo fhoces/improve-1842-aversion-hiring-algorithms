@@ -1,0 +1,4 @@
+treatment,tr,chose_algorithm,workers,share_percent
+BaselineW,0,119,255,46.6667
+NoGenderW,1,149,252,59.127
+TranspW,3,120,237,50.6329

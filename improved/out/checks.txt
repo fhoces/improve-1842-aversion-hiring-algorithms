@@ -1,0 +1,70 @@
+Study 1842, checks (ours | target | result)
+PASSED     N workers after the do-file drops (raw rows; dropped: no gender belief, then no choice)
+           ours: 744 (raw 755; dropped 11, then 0)
+           target: 744
+PASSED     MAIN: share choosing the algorithm, NoGenderW (one decimal)
+           ours: 59.1270 (149 of 252)
+           target: 59.1
+PASSED     MAIN: share choosing the algorithm, BaselineW (one decimal)
+           ours: 46.6667 (119 of 255)
+           target: 46.7
+PASSED     MAIN at two decimals (59.13 and 46.67)
+           ours: 59.13 and 46.67
+           target: 59.13 and 46.67
+PASSED     Share choosing the algorithm, TranspW (two decimals)
+           ours: 50.6329 (120 of 237)
+           target: 50.63
+PASSED     Test, NoGenderW against BaselineW, two-sided Mann-Whitney
+           ours: p=0.00499
+           target: p<0.01
+PASSED     Test, NoGenderW against BaselineW, two-sided Fisher exact (the do-file's test)
+           ours: p=0.00579
+           target: p<0.01
+PASSED     Mann-Whitney, TranspW against BaselineW (printed in the text)
+           ours: p=0.3796
+           target: p=0.38
+PASSED     Mann-Whitney, TranspW against NoGenderW (printed in the text)
+           ours: p=0.0594
+           target: p=0.06
+DIAGNOSTIC Diagnostic: Fisher exact, TranspW against BaselineW and against NoGenderW (the do-file's test; not printed)
+           ours: p=0.4167 and p=0.0689
+           target: not a target
+PASSED     Survey program BaselineW: answer recorded as 2 is the artificial intelligence
+           ours: I want that my hiring decision is taken by artificial intelligence
+           target: artificial intelligence
+PASSED     Survey program NoGenderW: answer recorded as 2 is the artificial intelligence
+           ours: I want that my hiring decision is taken by artificial intelligence
+           target: artificial intelligence
+PASSED     Survey program TranspW: answer recorded as 2 is the artificial intelligence
+           ours: I want that my hiring decision is taken by artificial intelligence
+           target: artificial intelligence
+PASSED     Typed treatment code equals the survey activated last before each session (kept rows agreeing)
+           ours: 744 of 744; one code per session date: True
+           target: 744 of 744
+DIAGNOSTIC Diagnostic: rows whose arm the dates alone fix (only one worker survey existed); rows coded with a survey created after their start
+           ours: 255 fixed (all coded [0]); 252 could be BaselineW or NoGenderW; 237 any of the three; impossible codes 0
+           target: not a target
+DIAGNOSTIC Diagnostic: shares also dropping durations under 60 seconds (footnote 5), NoGenderW and BaselineW
+           ours: 59.13 and 46.67 (drops 0)
+           target: not a target
+PASSED     task1 recomputed from the answers (key from the authors' formulas) equals the cached Excel value, kept rows
+           ours: 744 of 744 rows; kept rows whose correct-answer cells are not the key formula: 0
+           target: 744 of 744; 0
+PASSED     task2 recomputed from the answers (key from the authors' formulas) equals the cached Excel value, kept rows
+           ours: 744 of 744 rows; kept rows whose correct-answer cells are not the key formula: 0
+           target: 744 of 744; 0
+PASSED     Table 4 col. 1, nogender marginal effect (se)
+           ours: 0.1246 (0.0440), N 744
+           target: 0.125 (0.044), N 744
+PASSED     Table 4 col. 1, transp marginal effect (se)
+           ours: 0.0397 (0.0451), N 744
+           target: 0.04 (0.045), N 744
+PASSED     Table 4 col. 5, nogender marginal effect (se); authors' rtf (0.141, 0.043)
+           ours: 0.1414 (0.0432), N 743
+           target: 0.141 (0.043), N 743
+PASSED     Table 4 col. 5, transp marginal effect (se); authors' rtf (0.054, 0.044)
+           ours: 0.0541 (0.0445), N 743
+           target: 0.054 (0.044), N 743
+PASSED     Row by row against workersdata.dta (by Prolific ID): rows in both, and with equal hirealgo, tr, task1, task2 (task sums less than 0.000005 apart)
+           ours: 744 in both, 744 equal; ours only 0, theirs only 0; theirs N 744
+           target: 744 and 744
